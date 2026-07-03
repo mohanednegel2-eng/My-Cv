@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبحة الدعاء المستجاب</title>
+    <!-- استدعاء خط الرقعة المعتمد من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fcf8f2;
+            --card-bg: #ffffff;
+            --text-main: #3d342e;
+            --accent-mohaned: #2c5e43;
+            --accent-menna: #8c435c;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Aref Ruqaa', serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            transition: all 0.5s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 2px solid #f0e6df;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        /* أزرار اختيار الأوضاع */
+        .user-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .mode-btn {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.4rem;
+            padding: 10px 35px;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f0e6df;
+            color: var(--text-main);
+        }
+
+        .mode-btn.active-mohaned {
+            background-color: var(--accent-mohaned);
+            color: white;
+            box-shadow: 0 5px 15px rgba(44, 94, 67, 0.3);
+        }
+
+        .mode-btn.active-menna {
+            background-color: var(--accent-menna);
+            color: white;
+            box-shadow: 0 5px 15px rgba(140, 67, 92, 0.3);
+        }
+
+        /* منطقة العداد */
+        .counter-section {
+            margin: 25px 0;
+        }
+
+        .counter-label {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .counter-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 0;
+            transition: transform 0.1s ease;
+        }
+
+        /* بطاقة الدعاء */
+        .dua-card {
+            background: #faf5ef;
+            padding: 25px;
+            border-radius: 16px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            border-left: 5px solid #dfd3c3;
+            transition: all 0.3s ease;
+        }
+
+        .dua-index {
+            font-size: 1.1rem;
+            color: #8c827a;
+            margin-bottom: 25px;
+        }
+
+        /* زر "تم" */
+        .action-btn {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.8rem;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 16px;
+            background-color: #3d342e;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* الرسائل الخاصة بالوصول لـ 1000 دعاء */
+        .milestone-msg {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .msg-mohaned {
+            background-color: rgba(44, 94, 67, 0.1);
+            color: var(--accent-mohaned);
+            border: 1px dashed var(--accent-mohaned);
+        }
+
+        .msg-menna {
+            background-color: rgba(140, 67, 92, 0.1);
+            color: var(--accent-menna);
+            border: 1px dashed var(--accent-menna);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- الجملة الثابتة بخط الرقعة -->
+        <h1>ندعو كل يوم إلي أن يستجاب الدعاء</h1>
+
+        <!-- أزرار اختيار وضع (مهند أو منة) -->
+        <div class="user-selector">
+            <button id="btnMohaned" class="mode-btn" onclick="setUser('mohaned')">مهند</button>
+            <button id="btnMenna" class="mode-btn" onclick="setUser('menna')">منة</button>
+        </div>
+
+        <!-- العداد الكلي الصامد حتى 10 آلاف -->
+        <div class="counter-section">
+            <p class="counter-label">إجمالي الأدعية المنجزة</p>
+            <p id="totalCounter" class="counter-number">0</p>
+        </div>
+
+        <!-- رقم الدعاء الحالي من الـ 10 أدعية -->
+        <div id="duaIndex" class="dua-index">الدعاء رقم 1 من 10</div>
+
+        <!-- نص الدعاء الحالي -->
+        <div id="duaContent" class="dua-card">اضغط على اسمك للبدء في الدعاء</div>
+
+        <!-- زر الحساب والتنقل -->
+        <button id="btnAction" class="action-btn" onclick="incrementDua()">تم</button>
+
+        <!-- صندوق الرسائل التشجيعية عند الـ 1000 -->
+        <div id="milestoneBox" class="milestone-msg"></div>
+    </div>
+
+    <script>
+        // قائمة أدعية مهند لـ منة
+        const mohanedDuas = [
+            "اللهم اجعل منة من نصيبي",
+            "يارب اجمعني بها على خير",
+            "يارب وفقني لها",
+            "يارب اكتب لي الخير معاها",
+            "يارب يسر لي كل السبل لها",
+            "يارب اجعلها زوجة لي وام ل اولادي",
+            "يارب منة الي الابد",
+            "يارب منة طول العمر",
+            "يارب احفظها لي من كل سوء",
+            "يارب قر عيني برؤيتها في كل زمان ومكان واجعلها من نصيبي ربنا وتقبل دعاء"
+        ];
+
+        // قائمة أدعية منة لـ مهند
+        const mennaDuas = [
+            "اللهم اجعل مهند من نصيبي",
+            "يارب اجمعني به على خير",
+            "يارب وفقه لي",
+            "يارب اكتب لي الخير معه",
+            "يارب يسر لنا كل السبل",
+            "يارب اجعله زوج لي واب ل اولادي",
+            "يارب مهند الي الابد",
+            "يارب مهند طول العمر",
+            "يارب احفظه لي من كل سوء",
+            "يارب قر عيني برؤيته في كل زمان ومكان واجعله من نصيبي ربنا وتقبل دعاء"
+        ];
+
+        // تحميل البيانات المحفوظة مسبقاً أو بدء قيم جديدة
+        let currentMode = localStorage.getItem('currentMode') || 'mohaned';
+        let mohanedCount = parseInt(localStorage.getItem('mohanedCount')) || 0;
+        let mennaCount = parseInt(localStorage.getItem('mennaCount')) || 0;
+        
+        let mohanedIdx = parseInt(localStorage.getItem('mohanedIdx')) || 0;
+        let mennaIdx = parseInt(localStorage.getItem('mennaIdx')) || 0;
+
+        // تهيئة الواجهة عند فتح الصفحة للمرة الأولى
+        setUser(currentMode);
+
+        function setUser(mode) {
+            currentMode = mode;
+            localStorage.setItem('currentMode', mode);
+
+            // تفعيل الأزرار وتغيير الألوان بناءً على اختيار الشخص
+            const btnMohaned = document.getElementById('btnMohaned');
+            const btnMenna = document.getElementById('btnMenna');
+            const btnAction = document.getElementById('btnAction');
+            const duaCard = document.getElementById('duaContent');
+
+            if (mode === 'mohaned') {
+                btnMohaned.className = 'mode-btn active-mohaned';
+                btnMenna.className = 'mode-btn';
+                btnAction.style.backgroundColor = 'var(--accent-mohaned)';
+                duaCard.style.borderLeftColor = 'var(--accent-mohaned)';
+                document.body.style.backgroundColor = '#f2fcf6'; // خلفية تميل للأخضر الخفيف جداً
+            } else {
+                btnMohaned.className = 'mode-btn';
+                btnMenna.className = 'mode-btn active-menna';
+                btnAction.style.backgroundColor = 'var(--accent-menna)';
+                duaCard.style.borderLeftColor = 'var(--accent-menna)';
+                document.body.style.backgroundColor = '#fcf2f5'; // خلفية تميل للوردي الخفيف جداً
+            }
+
+            updateUI();
+        }
+
+        function updateUI() {
+            const totalCounterText = document.getElementById('totalCounter');
+            const duaContentText = document.getElementById('duaContent');
+            const duaIndexText = document.getElementById('duaIndex');
+            const milestoneBox = document.getElementById('milestoneBox');
+
+            if (currentMode === 'mohaned') {
+                totalCounterText.innerText = mohanedCount.toLocaleString('ar-EG');
+                duaContentText.innerText = mohanedDuas[mohanedIdx];
+                duaIndexText.innerText = `الدعاء رقم ${(mohanedIdx + 1).toLocaleString('ar-EG')} من ١٠`;
+                
+                // التحقق من شرط الـ 1000 دعاء لمهند
+                if (mohanedCount >= 1000) {
+                    milestoneBox.innerText = "أن شاء الله يجعلها الله من نصيبك يا صاحب الهمة";
+                    milestoneBox.className = "milestone-msg msg-mohaned";
+                    milestoneBox.style.display = "block";
+                } else {
+                    milestoneBox.style.display = "none";
+                }
+            } else {
+                totalCounterText.innerText = mennaCount.toLocaleString('ar-EG');
+                duaContentText.innerText = mennaDuas[mennaIdx];
+                duaIndexText.innerText = `الدعاء رقم ${(mennaIdx + 1).toLocaleString('ar-EG')} من ١٠`;
+                
+                // التحقق من شرط الـ 1000 دعاء لمنة
+                if (mennaCount >= 1000) {
+                    milestoneBox.innerText = "أن شاء الله يجعله الله من نصيبك يا صاحبة الهمة";
+                    milestoneBox.className = "milestone-msg msg-menna";
+                    milestoneBox.style.display = "block";
+                } else {
+                    milestoneBox.style.display = "none";
+                }
+            }
+        }
+
+        function incrementDua() {
+            // تأثير حركي خفيف للعداد عند الضغط
+            const counterNum = document.getElementById('totalCounter');
+            counterNum.style.transform = 'scale(1.15)';
+            setTimeout(() => counterNum.style.transform = 'scale(1)', 100);
+
+            if (currentMode === 'mohaned') {
+                if (mohanedCount >= 10000) {
+                    alert("لقد أكملت ١٠,٠٠٠ دعاء! تقبل الله منكم صالح الدعاء وجعلها من نصيبك.");
+                    return;
+                }
+                mohanedCount++;
+                mohanedIdx = (mohanedIdx + 1) % 10; // العودة للدعاء الأول بعد العاشر تلقائياً
+
+                localStorage.setItem('mohanedCount', mohanedCount);
+                localStorage.setItem('mohanedIdx', mohanedIdx);
+            } else {
+                if (mennaCount >= 10000) {
+                    alert("لقد أكملت ١٠,٠٠٠ دعاء! تقبل الله منكم صالح الدعاء وجعله من نصيبك.");
+                    return;
+                }
+                mennaCount++;
+                mennaIdx = (mennaIdx + 1) % 10; // العودة للدعاء الأول بعد العاشر تلقائياً
+
+                localStorage.setItem('mennaCount', mennaCount);
+                localStorage.setItem('mennaIdx', mennaIdx);
+            }
+
+            updateUI();
+        }
+    </script>
+</body>
+</html>
